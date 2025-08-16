@@ -49,7 +49,7 @@ func main() {
 	router.Post("/feed_follows", apiConfig.middleware(apiConfig.createFeedFollowHandler))
 	router.Get("/feed_follows", apiConfig.middleware(apiConfig.getFeedFollows))
 	router.Delete("/feed_follows/{feedFollowId}", apiConfig.middleware(apiConfig.deleteFeedFollows))
-    startScrapping(db, 10, time.Minute)
+    go startScrapping(db, 10, time.Minute)
 	
 	server := &http.Server{
 		Handler: router,

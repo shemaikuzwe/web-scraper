@@ -3,12 +3,11 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/google/uuid"
+	"github.com/shemaIkuzwe/scratch/internal/database"
 	"log"
 	"net/http"
 	"time"
-
-	"github.com/google/uuid"
-	"github.com/shemaIkuzwe/scratch/internal/database"
 )
 
 func handler(w http.ResponseWriter, r *http.Request) {
@@ -32,7 +31,31 @@ func (ctx *apiConfig) createUserHandler(w http.ResponseWriter, r *http.Request) 
 		UpdatedAt: time.Now().UTC(),
 	})
 	if err != nil {
-		log.Fatal("Error creating user", err)
+		log.Println("Error creating user", err)
 	}
+	respondWithJson(w, 201, dbUserToUser(user))
+}
+func (ctx *apiConfig) getUsers(w http.ResponseWriter, r *http.Request) {
+
+	users, err := ctx.DB.GetUsers(r.Context())
+	if err != nil {
+		log.Println("Error fetching users", err)
+	}
+	respondWithJson(w, 201, users)
+}
+
+func (ctx *apiConfig) getUser(w http.ResponseWriter, r *http.Request, user database.User) {
 	respondWithJson(w, 200, dbUserToUser(user))
+}
+func (ctx *apiConfig) handlerGetUserPosts(w http.ResponseWriter, r *http.Request, user database.User) {
+	posts, err := ctx.DB.GetPostForUser(r.Context(), database.GetPostForUserParams{
+		UserID: user.ID,
+		Limit:  10,
+	})
+	if err != nil {
+		log.Println("Error fetching users", err)
+		return
+	}
+
+	respondWithJson(w, 200, dbPostsToPosts(posts))
 }

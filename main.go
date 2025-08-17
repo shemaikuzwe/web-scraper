@@ -41,7 +41,7 @@ func main() {
 	router := chi.NewRouter()
 	router.Get("/", handler)
 	router.Post("/users", apiConfig.createUserHandler)
-	router.Get("/users", apiConfig.getUsers)
+	router.Get("/users", apiConfig.middleware(apiConfig.getUser))
 	router.Get("/user", apiConfig.middleware(apiConfig.getUser))
 	router.Get("/posts", apiConfig.middleware(apiConfig.handlerGetUserPosts))
 	router.Post("/feeds", apiConfig.middleware(apiConfig.createFeedHandler))

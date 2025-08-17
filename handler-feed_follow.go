@@ -32,7 +32,7 @@ func (ctx *apiConfig) createFeedFollowHandler(w http.ResponseWriter, r *http.Req
 	if dbErr != nil {
 		respondWithError(w, 400, dbErr.Error())
 	}
-	respondWithJson(w, 201, dbFeedFollowToFeedFollow(feedFollow))
+	respondWithJson(w, 201, feedFollow)
 }
 
 func (ctx *apiConfig) getFeedFollows(w http.ResponseWriter, r *http.Request, user database.User) {
@@ -40,7 +40,7 @@ func (ctx *apiConfig) getFeedFollows(w http.ResponseWriter, r *http.Request, use
 	if dbErr != nil {
 		respondWithError(w, 400, dbErr.Error())
 	}
-	respondWithJson(w, 200, dbFeedFollowsToFeedFollows(feedFollows))
+	respondWithJson(w, 200, feedFollows)
 }
 func (ctx *apiConfig) deleteFeedFollows(w http.ResponseWriter, r *http.Request, user database.User) {
 	feedFollowIdStr := chi.URLParam(r, "feedFollowId")

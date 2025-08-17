@@ -10,7 +10,7 @@ import (
 	"github.com/shemaIkuzwe/scratch/internal/database"
 )
 
-func (ctx *apiConfig) 	createFeedHandler(w http.ResponseWriter, r *http.Request,user database.User) {
+func (ctx *apiConfig) createFeedHandler(w http.ResponseWriter, r *http.Request,user database.User) {
 	type Body struct {
 		Name string `json:"name"`
 		Url string  `json:"url"`
@@ -33,7 +33,7 @@ func (ctx *apiConfig) 	createFeedHandler(w http.ResponseWriter, r *http.Request,
 	if err != nil {
 		log.Println("Error creating user", err)
 	}
-	respondWithJson(w, 201,dbFeedToFeed(feed) )
+	respondWithJson(w, 201,feed)
 }
 
 func (ctx *apiConfig) getFeedsHandler(w http.ResponseWriter, r *http.Request) {
@@ -41,5 +41,5 @@ func (ctx *apiConfig) getFeedsHandler(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		log.Fatal("Error creating user", err)
 	}
-	respondWithJson(w, 201,dbFeedsToFeeds(feeds) )
+	respondWithJson(w, 201,feeds)
 }

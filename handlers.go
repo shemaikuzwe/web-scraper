@@ -11,7 +11,7 @@ import (
 )
 
 func handler(w http.ResponseWriter, r *http.Request) {
-	respondWithJson(w, 200, struct{}{})
+	respondWithJson(w, 200, "Welcome to our server")
 }
 func (ctx *apiConfig) createUserHandler(w http.ResponseWriter, r *http.Request) {
 	type Body struct {
@@ -33,7 +33,7 @@ func (ctx *apiConfig) createUserHandler(w http.ResponseWriter, r *http.Request) 
 	if err != nil {
 		log.Println("Error creating user", err)
 	}
-	respondWithJson(w, 201, dbUserToUser(user))
+	respondWithJson(w, 201, user)
 }
 func (ctx *apiConfig) getUsers(w http.ResponseWriter, r *http.Request) {
 
@@ -45,7 +45,7 @@ func (ctx *apiConfig) getUsers(w http.ResponseWriter, r *http.Request) {
 }
 
 func (ctx *apiConfig) getUser(w http.ResponseWriter, r *http.Request, user database.User) {
-	respondWithJson(w, 200, dbUserToUser(user))
+	respondWithJson(w, 200, user)
 }
 func (ctx *apiConfig) handlerGetUserPosts(w http.ResponseWriter, r *http.Request, user database.User) {
 	posts, err := ctx.DB.GetPostForUser(r.Context(), database.GetPostForUserParams{
@@ -57,5 +57,5 @@ func (ctx *apiConfig) handlerGetUserPosts(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	respondWithJson(w, 200, dbPostsToPosts(posts))
+	respondWithJson(w, 200, posts)
 }
